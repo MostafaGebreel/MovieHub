@@ -1,1 +1,32 @@
-<p>login works!</p>
+<div class="login-container">
+    <form class="login-box" [formGroup]="loginform" (ngSubmit)="submit()">
+        <h2>Login</h2>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="Enter your email" formControlName="email" />
+            @if(loginform.get('email')?.errors && loginform.get('email')?.touched){
+            <div class="alert alert-danger">
+                @if(loginform.get('email')?.hasError('required')){
+                <p class="mb-0">this field is required</p>
+                }@else if (loginform.get('email')?.hasError('email')) {
+                <p class="mb-0">invalid email</p>
+                }
+            </div>
+            }
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password for" formControlName="password" />
+            @if(loginform.get('password')?.errors && loginform.get('password')?.touched){
+            <div class="alert alert-danger">
+                @if(loginform.get('password')?.hasError('required')){
+                <p class="mb-0">this field is required</p>
+                }@else if (loginform.get('password')?.hasError('minLength')) {
+                <p class="mb-0">must be more thatn 8</p>
+                }
+            </div>
+            }
+        </div>
+        <button type="button" class="login-btn">Login</button>
+    </form>
+</div>
