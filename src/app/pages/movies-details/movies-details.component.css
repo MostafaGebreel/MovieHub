@@ -1,0 +1,134 @@
+.movie-detail-wrapper {
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+  position: relative;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  filter: blur(12px) brightness(0.3);
+  transform: scale(1.05);
+  z-index: 1;
+}
+
+.z-2 {
+  position: relative;
+  z-index: 2;
+}
+
+.poster-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.movie-poster {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+.rating-badge {
+  position: absolute;
+  top: 16px;
+  right: -12px;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.rating-badge i {
+  color: #fcd34d;
+}
+
+.movie-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.match-badge {
+  background: #46d369;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.category {
+  font-size: 1.4rem;
+  color: #e5e5e5;
+  margin: 1.5rem 0;
+}
+
+.description {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: #d1d5db;
+  max-width: 800px;
+}
+
+.btn-play {
+  background: white;
+  color: black;
+  border: none;
+  padding: 14px 48px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.btn-info {
+  background: rgba(109, 109, 110, 0.7);
+  color: white;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+.not-found {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #666;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .movie-title {
+    font-size: 2.8rem;
+  }
+
+  .movie-poster {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .movie-title {
+    font-size: 2.2rem;
+  }
+
+  .rating-badge {
+    top: 10px;
+    right: 10px;
+    padding: 8px 14px;
+    font-size: 1rem;
+  }
+}

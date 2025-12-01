@@ -1,0 +1,41 @@
+<div class="conta">
+  <div class="container movies-container">
+    <h1 class="section-title">Popular Movies</h1>
+    <div class="row g-4">
+      @for(movie of Movies; track movie.id) {
+      <div class="col-md-6 col-lg-4">
+        <div class="card movie-card position-relative overflow-hidden rounded-3 shadow-sm border-0">
+          <!-- Movie Image -->
+          <a [routerLink]="['/movies', movie.id]">
+            <img [src]="movie.img" alt="{{movie.name}}" class="card-img-top movie-img">
+          </a>
+
+          <!-- Rating Badge - Top Right -->
+          <div class="position-absolute top-0 end-0 m-3 z-3">
+            <span class="badge-rating d-flex align-items-center gap-1 px-3 py-2 rounded-pill shadow-lg">
+              <i class="bi bi-star-fill text-warning"></i>
+              <span class="fw-bold text-white">{{ movie.rate || 'N/A' }}</span>
+            </span>
+          </div>
+
+          <!-- Overlay on hover -->
+          <div class="movie-overlay position-absolute bottom-0 start-0 w-100 p-4 text-white translate-middle-y">
+            <h5 class="movie-title mb-1 fw-bold text-shadow">{{ movie.name }}</h5>
+            <span class="movie-category opacity-90">{{ movie.category }}</span>
+          </div>
+
+          <!-- Dark gradient overlay for better text readability -->
+          <div class="gradient-overlay position-absolute bottom-0 start-0 w-100 h-50"></div>
+        </div>
+      </div>
+      } @empty {
+      <div class="col-12">
+        <div class="no-movies text-center py-5">
+          <i class="bi bi-film" style="font-size: 4rem; opacity: 0.2;"></i>
+          <p class="mt-3 text-muted fs-5">No movies available</p>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>

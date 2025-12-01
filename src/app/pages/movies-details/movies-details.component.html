@@ -1,0 +1,41 @@
+<!-- Same file – just replace the *ngIf version with this -->
+@if (mo(); as m) {
+<div class="movie-detail-wrapper">
+
+  <div class="backdrop" [style.backgroundImage]="'url(' + m.img + ')'"></div>
+
+  <div class="container py-5 position-relative z-2">
+    <div class="row g-5 align-items-start">
+
+      <div class="col-lg-4 text-center text-lg-start">
+        <div class="poster-wrapper">
+          <img [src]="m.img" [alt]="m.name" class="movie-poster">
+          <div class="rating-badge">
+            <i class="bi bi-star-fill"></i> {{ m.rate || '?.?' }}
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <h1 class="movie-title">{{ m.name }}</h1>
+        <div class="meta mb-4">
+          <span class="match-badge me-3">{{ 94 }}% Match</span>
+        </div>
+        <p class="category">{{ m.category }}</p>
+
+        <div class="actions mt-5">
+          <button class="btn-play">
+            <i class="bi bi-play-fill"></i> Play
+          </button>
+          <button class="btn-info ms-3">
+            <i class="bi bi-info-circle"></i> More Info
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+} @else {
+<div class="not-found">
+  <h2>Movie not found</h2>
+</div>
+}

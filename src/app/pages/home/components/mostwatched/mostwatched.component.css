@@ -1,0 +1,48 @@
+.recommended-card {
+  height: 380px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.recommended-card:hover .card-img {
+  transform: scale(1.12);
+}
+
+.recommended-card:hover {
+  transform: translateY(-12px);
+  z-index: 10;
+}
+
+.card-overlay {
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.95) 60%);
+  transform: translateY(60px);
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.recommended-card:hover .card-overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.rating-badge {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 0.95rem;
+}
+
+.glow-border {
+  opacity: 0;
+  border: 3px solid transparent;
+  background: linear-gradient(45deg, #00d4ff, #7b00ff, #ff00b3) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  transition: opacity 0.4s ease;
+}
+
+.recommended-card:hover .glow-border {
+  opacity: 1;
+}
