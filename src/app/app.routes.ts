@@ -23,6 +23,9 @@ export const routes: Routes = [
     path:"movies/:id",loadComponent:()=> import('../app/pages/movies-details/movies-details.component').then(c => c.MoviesDetailsComponent)
   },
   {
+    path:"login", loadComponent:()=> import('./pages/login/login.component').then(c =>c.LoginComponent)
+  },
+  {
     path: "**",
     component: NotfoundComponent
   }
