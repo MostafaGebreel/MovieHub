@@ -9,10 +9,24 @@ import { ApiMovie } from '../../interfaces/api-movie';
   selector: 'app-movies-details',
   imports: [],
   templateUrl: './movies-details.component.html',
-  styleUrl: './movies-details.component.css'
+  styleUrl: './movies-details.component.css',
 })
 export class MoviesDetailsComponent {
   private route = inject(ActivatedRoute);
-  _Movieservice = inject(Movieservice)
-  mo! :ApiMovie //signal<ApiMovie | undefined>(this._Movieservice.movies.find(m => m.movie_id === Number(this.route.snapshot.paramMap.get('movie_id'))));
+  _Movieservice = inject(Movieservice);
+
+  constructor() {
+    console.log(Number(this.route.snapshot.paramMap.get('id')));
+    console.log(
+      this._Movieservice.movies.find(
+        (m) => m.movie_id == Number(this.route.snapshot.paramMap.get('id'))
+      )
+    );
+  }
+
+  mo = signal<ApiMovie | undefined>(
+    this._Movieservice.movies.find(
+      (m) => m.movie_id == Number(this.route.snapshot.paramMap.get('id'))
+    )
+  );
 }

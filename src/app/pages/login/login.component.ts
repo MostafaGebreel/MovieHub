@@ -17,27 +17,27 @@ export class LoginComponent {
       Validators.minLength(6),
     ]),
   });
-  _authService = inject(AuthService)
-  _router=inject(Router)
-  iscalling=false
-  errormsg = ''
+  _authService = inject(AuthService);
+  _router = inject(Router);
+  iscalling = false;
+  errormsg = '';
   submit() {
     if (this.loginform.invalid) {
       this.loginform.markAllAsTouched();
     } else {
-      if (this.iscalling==false) {
-        this.iscalling=true
+      if (this.iscalling == false) {
+        this.iscalling = true;
         this._authService.login(this.loginform.value).subscribe({
           next: (res) => {
-            console.log(res)
-            this._router.navigate(['/home'])
+            this._authService.saveToken(res.token);
+            this._router.navigate(['/home']);
           },
           error: (err) => {
             this.errormsg = err.error.message;
             console.log(this.errormsg);
-            this.iscalling=false
-          }
-        })
+            this.iscalling = false;
+          },
+        });
       }
     }
   }

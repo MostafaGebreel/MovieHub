@@ -33,7 +33,12 @@
 
       </ul>
     </div>
+    @if (!loggedin) {
     <a routerLink="/login" class="btn bg-white">Login</a>
+    <a routerLink="/register" class="btn bg-white">Sign up</a>
+    }@else{
+    <a (click)="logout()" class="btn bg-white">Sign Out</a>
 
+    }
   </div>
 </nav>
