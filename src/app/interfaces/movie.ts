@@ -1,7 +1,8 @@
 export interface Movie {
-  id:number,
-  name:string,
-  category:String,
-  img:string
-  rate:number
+  movie_id:number,
+  original_title:string,
+  overview:String,
+  poster_path:string
+  backdrop_path: string,
+  vote_average: number
 }

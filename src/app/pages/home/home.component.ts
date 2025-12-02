@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { HeroComponent } from './components/hero/hero.component'
 import { MostwatchedComponent } from './components/mostwatched/mostwatched.component'
 import { Movie } from '../../interfaces/movie';
+import { ApiMovie } from '../../interfaces/api-movie';
 @Component({
   selector: 'app-home',
   imports: [HeroComponent, MostwatchedComponent],
@@ -9,34 +10,30 @@ import { Movie } from '../../interfaces/movie';
   styleUrl: './home.component.css'
 })
 export class HomeComponent {
-recom:Movie[]=[
+recom:ApiMovie[]=[
   {
-    id:1,
-    name: "Avengers: Endgame",
-    category: "Action",
-    rate: 8.4,
-    img: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"
+    movie_id: 1,
+    original_title: "Inception",
+    overview: "Sci-Fi",
+    vote_average: 8.8,
+    poster_path: "https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg",
+    backdrop_path: "https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg"
   },
   {
-    id: 2,
-    name: "Joker",
-    category: "Drama",
-    rate: 8.5,
-    img: "https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg"
+    movie_id: 3,
+    original_title: "The Dark Knight",
+    overview: "Action",
+    vote_average: 9.0,
+    poster_path: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    backdrop_path: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
   },
   {
-    id:3,
-    name: "Oppenheimer",
-    category: "Biography",
-    rate: 8.6,
-    img: "https://wallpapercave.com/wp/wp12639193.jpg"
-  },
-  {
-    id:4,
-    name: "John Wick 4",
-    category: "Action",
-    rate: 7.8,
-    img: "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg"
+    movie_id: 4,
+    original_title: "Avatar",
+    overview: "Adventure",
+    vote_average: 7.8,
+    poster_path: "https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg",
+    backdrop_path: "https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg"
   }
 ]
 }

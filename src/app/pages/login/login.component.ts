@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
+import { AuthService } from '../../Service/auth-service';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-login',
   imports: [ReactiveFormsModule],
@@ -12,10 +14,31 @@ export class LoginComponent {
     email: new FormControl('', [Validators.required, Validators.email]),
     password: new FormControl('', [
       Validators.required,
-      Validators.minLength(8),
+      Validators.minLength(6),
     ]),
   });
+  _authService = inject(AuthService)
+  _router=inject(Router)
+  iscalling=false
+  errormsg = ''
   submit() {
-    console.log(this.loginform);
+    if (this.loginform.invalid) {
+      this.loginform.markAllAsTouched();
+    } else {
+      if (this.iscalling==false) {
+        this.iscalling=true
+        this._authService.login(this.loginform.value).subscribe({
+          next: (res) => {
+            console.log(res)
+            this._router.navigate(['/home'])
+          },
+          error: (err) => {
+            this.errormsg = err.error.message;
+            console.log(this.errormsg);
+            this.iscalling=false
+          }
+        })
+      }
+    }
   }
 }

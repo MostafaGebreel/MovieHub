@@ -1,26 +1,26 @@
 <!-- Same file – just replace the *ngIf version with this -->
-@if (mo(); as m) {
+@if (mo; as m) {
 <div class="movie-detail-wrapper">
 
-  <div class="backdrop" [style.backgroundImage]="'url(' + m.img + ')'"></div>
+  <div class="backdrop" [style.backgroundImage]="'url(' + m.backdrop_path + ')'"></div>
 
   <div class="container py-5 position-relative z-2">
     <div class="row g-5 align-items-start">
 
       <div class="col-lg-4 text-center text-lg-start">
         <div class="poster-wrapper">
-          <img [src]="m.img" [alt]="m.name" class="movie-poster">
+          <img [src]="m.poster_path" [alt]="m.original_title" class="movie-poster">
           <div class="rating-badge">
-            <i class="bi bi-star-fill"></i> {{ m.rate || '?.?' }}
+            <i class="bi bi-star-fill"></i> {{ m.vote_average }}
           </div>
         </div>
       </div>
       <div class="col-lg-8">
-        <h1 class="movie-title">{{ m.name }}</h1>
+        <h1 class="movie-title">{{ m.original_title }}</h1>
         <div class="meta mb-4">
           <span class="match-badge me-3">{{ 94 }}% Match</span>
         </div>
-        <p class="category">{{ m.category }}</p>
+        <p class="category">{{ m.overview }}</p>
 
         <div class="actions mt-5">
           <button class="btn-play">
